@@ -217,7 +217,7 @@
     </template>
   </UModal>
 
-  <UDrawer v-if="!!game" v-model:open="pointsChartModalOpen">
+  <UDrawer v-if="!!game" v-model:open="pointsChartModalOpen" should-scale-background>
     <template #content>
       <div class="h-screen p-6">
         <MGPointsChart class="h-full w-full" :players="game.players" />

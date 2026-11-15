@@ -1,7 +1,9 @@
 <template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
+  <div data-vaul-drawer-wrapper>
+    <UApp>
+      <NuxtPage />
+    </UApp>
+  </div>
 </template>
 
 <script lang="ts" setup>
