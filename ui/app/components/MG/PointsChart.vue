@@ -37,11 +37,11 @@
     const rounds = props.players[0]?.points?.length ?? 0
     const dataPoints: DataPoint[] = []
 
-    for (let round = 0; round < rounds; round++) {
-      const dataPoint: DataPoint = {round}
+    for (let roundIndex = 0; roundIndex < rounds; roundIndex++) {
+      const dataPoint: DataPoint = {round: roundIndex + 1}
 
       for (const player of props.players) {
-        const points = player.points[round]
+        const points = player.points[roundIndex]
 
         if (points !== undefined) {
           dataPoint[String(player.id)] = points
