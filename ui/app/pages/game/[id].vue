@@ -152,10 +152,12 @@
             <div class="p-2 relative flex flex-col justify-center items-center gap-3 overflow-y-auto">
               <h2 class="text-3xl">Round {{ game.state.round }}</h2>
               <MGLeaderboard
+                class="cursor-pointer"
                 :game="game"
                 :highlight-index="playerIndex"
                 :give-cards-index="game.state.lastPlayerIndex"
                 :starting-index="game.state.firstPlayerIndex"
+                @click="pointsChartModalOpen = true"
               />
             </div>
             <div v-if="playerIndex === game.state.lastPlayerIndex" class="col-2 p-2 relative flex flex-col justify-center items-center gap-3 overflow-y-auto">
@@ -187,6 +189,7 @@
           <MGLeaderboard
             v-if="game !== null"
             :game="game"
+            @click="pointsChartModalOpen"
           />
         </div>
       </template>
@@ -200,6 +203,7 @@
       @change-prediction="changePrediction"
       @signal-ready="signalReady"
       @change-trump-color="setTrumpColor"
+      @click:points="pointsChartModalOpen = true"
     />
   </div>
 
@@ -212,6 +216,14 @@
       </div>
     </template>
   </UModal>
+
+  <UDrawer v-if="!!game" v-model:open="pointsChartModalOpen">
+    <template #content>
+      <div class="h-screen p-6">
+        <MGPointsChart class="h-full w-full" :players="game.players" />
+      </div>
+    </template>
+  </UDrawer>
 </template>
 
 <script lang="ts" setup>
@@ -234,6 +246,7 @@
   const cardsDealtDialogOpen = ref(false)
   const showBeginningPlayerMessage = ref(false)
   const canShare = ref(typeof window.navigator.share === "function")
+  const pointsChartModalOpen = ref(false)
 
   const playerIndex = computed(() => {
     if (game.value === null || playerId.value === null) {

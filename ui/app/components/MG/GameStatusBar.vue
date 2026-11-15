@@ -4,15 +4,7 @@
       Round <NumberFlow :value="game.state.round" />
     </div>
 
-    <UDrawer v-if="!!game" v-model:open="pointsChartModalOpen">
-      <template #content>
-        <div class="h-screen p-6">
-          <MGPointsChart class="h-full w-full" :players="game.players" />
-        </div>
-      </template>
-    </UDrawer>
-
-    <div v-if="player !== null" class="p-2 cursor-pointer" @click="pointsChartModalOpen = !pointsChartModalOpen">
+    <div v-if="player !== null" class="p-2 cursor-pointer" @click="emit('click:points')">
       <MGPlayerView :player="player" />
     </div>
 
@@ -88,6 +80,7 @@
   }>()
 
   const emit = defineEmits<{
+    (on: "click:points"): void,
     (on: "signalReady", ready: boolean): void,
     (on: "changeTrumpColor", color: MG.CardColor | null): void,
     (on: "changePrediction", prediction: number): void,
@@ -96,7 +89,6 @@
   const screenOrientation = useScreenOrientation()
 
   const fullscreenButtonVisible = ref(false)
-  const pointsChartModalOpen = ref(false)
   const wakeLockSentinel = shallowRef<WakeLockSentinel | null>(null)
   const trumpItems = ref([
     {label: "Blue", value: "Blue", chip: {color: "blue"}},
