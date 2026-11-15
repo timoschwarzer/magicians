@@ -31,16 +31,16 @@
         <transition name="slide-y" mode="out-in">
           <div v-if="game.state.type === 'Setup'" key="Setup" class="p-2 h-full flex flex-col justify-center items-center gap-3">
             <div class="grid grid-cols-3 gap-6 text-2xl">
-              <div v-if="previousPlayer !== null" class="flex items-center justify-end gap-1 pr-4 border-r opacity-75 cursor-pointer" @click="shiftPlayerPosition(-1)">
+              <div v-if="nextPlayer !== null" class="flex items-center justify-end gap-1 pr-4 border-r opacity-75 cursor-pointer" @click="shiftPlayerPosition(1)">
                 <UIcon name="i-lucide-arrow-left" />
-                {{ previousPlayer.name }}
+                {{ nextPlayer.name }}
               </div>
               <div v-else></div>
               <div class="text-center font-bold">
                 {{ player.name }}
               </div>
-              <div v-if="nextPlayer !== null" class="flex items-center justify-start gap-1 pl-4 border-l opacity-75 cursor-pointer" @click="shiftPlayerPosition(1)">
-                {{ nextPlayer.name }}
+              <div v-if="previousPlayer !== null" class="flex items-center justify-start gap-1 pl-4 border-l opacity-75 cursor-pointer" @click="shiftPlayerPosition(-1)">
+                {{ previousPlayer.name }}
                 <UIcon name="i-lucide-arrow-right" />
               </div>
               <div v-else></div>
